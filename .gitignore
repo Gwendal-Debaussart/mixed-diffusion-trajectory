@@ -7,3 +7,4 @@ _mixed_diffusion.ipynb
 .venv/
 *.tex
 logs/
+tables/
