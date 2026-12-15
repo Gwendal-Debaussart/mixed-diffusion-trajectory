@@ -1,0 +1,70 @@
+method,metric,mean,std,n_repeats
+Affinity Addition,ami,0.5942,0.0069,100
+Affinity Addition,ari,0.4188,0.0163,100
+Affinity Addition,chs,5.187,0.0355,100
+Affinity Multiplication,ami,0.5625,0.0096,100
+Affinity Multiplication,ari,0.4168,0.0124,100
+Affinity Multiplication,chs,5.0699,0.0448,100
+Alternating Diffusion,ami,0.5799,0.0122,100
+Alternating Diffusion,ari,0.4069,0.0247,100
+Alternating Diffusion,chs,5.1584,0.0448,100
+Beam-Search MDT,ami,0.5822,0.0094,100
+Beam-Search MDT,ari,0.4211,0.0159,100
+Beam-Search MDT,chs,5.1348,0.0991,100
+Contrastive MDT,ami,0.5807,0.0123,100
+Contrastive MDT,ari,0.4046,0.0171,100
+Contrastive MDT,chs,5.1096,0.0425,100
+Cross Diffusion Maps,ami,0.5616,0.0165,100
+Cross Diffusion Maps,ari,0.4138,0.0254,100
+Cross Diffusion Maps,chs,4.7969,0.1865,100
+Direct MDT,ami,0.5818,0.0086,100
+Direct MDT,ari,0.407,0.014,100
+Direct MDT,chs,5.1855,0.0584,100
+Direct MDT (AMI),ami,0.5835,0.0124,100
+Direct MDT (AMI),ari,0.4076,0.0186,100
+Direct MDT (AMI),chs,5.1905,0.0425,100
+Direct MDT (DBS),ami,0.5678,0.0088,100
+Direct MDT (DBS),ari,0.4085,0.0132,100
+Direct MDT (DBS),chs,5.1447,0.0552,100
+Direct MDT (SIL),ami,0.5834,0.0084,100
+Direct MDT (SIL),ari,0.4116,0.0151,100
+Direct MDT (SIL),chs,5.1777,0.0406,100
+GCCA,ami,0.4683,0.0239,100
+GCCA,ari,0.2545,0.0284,100
+GCCA,chs,4.9923,0.0524,100
+GCCA + MDT,ami,0.592,0.0067,100
+GCCA + MDT,ari,0.4359,0.0116,100
+GCCA + MDT,chs,5.1288,0.0476,100
+Integrated Diffusion Maps,ami,0.5244,0.0103,100
+Integrated Diffusion Maps,ari,0.3861,0.0141,100
+Integrated Diffusion Maps,chs,4.961,0.0876,100
+MVSC,ami,0.5942,0.0081,100
+MVSC,ari,0.4447,0.0099,100
+MVSC,chs,5.1209,0.0764,100
+MVSC + MDT,ami,0.5877,0.0098,100
+MVSC + MDT,ari,0.4405,0.0126,100
+MVSC + MDT,chs,5.1299,0.0865,100
+Multi-view Diffusion Maps,ami,0.5632,0.0095,100
+Multi-view Diffusion Maps,ari,0.4052,0.0204,100
+Multi-view Diffusion Maps,chs,5.0868,0.0579,100
+Powered Alternating Diffusion,ami,0.5774,0.0118,100
+Powered Alternating Diffusion,ari,0.4133,0.0194,100
+Powered Alternating Diffusion,chs,5.1407,0.0655,100
+Random Convex MDT,ami,0.5771,0.013,100
+Random Convex MDT,ari,0.4074,0.0159,100
+Random Convex MDT,chs,5.1722,0.065,100
+Random MDT,ami,0.5674,0.0169,100
+Random MDT,ari,0.4041,0.0195,100
+Random MDT,chs,5.1112,0.0752,100
+Random MDT (Dirichlet),ami,0.5775,0.0126,100
+Random MDT (Dirichlet),ari,0.4079,0.016,100
+Random MDT (Dirichlet),chs,5.1639,0.0614,100
+Single-view Diffusion Maps (view 1),ami,0.4935,0.0112,100
+Single-view Diffusion Maps (view 1),ari,0.3516,0.017,100
+Single-view Diffusion Maps (view 1),chs,4.7973,0.0608,100
+Single-view Diffusion Maps (view 2),ami,0.5578,0.0168,100
+Single-view Diffusion Maps (view 2),ari,0.3788,0.0207,100
+Single-view Diffusion Maps (view 2),chs,4.8857,0.0689,100
+Single-view Diffusion Maps (view 3),ami,0.5828,0.012,100
+Single-view Diffusion Maps (view 3),ari,0.4442,0.0173,100
+Single-view Diffusion Maps (view 3),chs,4.8485,0.0706,100

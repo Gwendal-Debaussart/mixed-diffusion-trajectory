@@ -1,0 +1,49 @@
+method,metric,mean,std,n_repeats
+Affinity Addition,ami,0.7033,0.0224,100
+Affinity Addition,ari,0.5713,0.0455,100
+Affinity Addition,chs,7.3471,0.0693,100
+Affinity Multiplication,ami,0.6732,0.0258,100
+Affinity Multiplication,ari,0.5152,0.0516,100
+Affinity Multiplication,chs,7.2622,0.0492,100
+Alternating Diffusion,ami,0.6833,0.0258,100
+Alternating Diffusion,ari,0.5275,0.0485,100
+Alternating Diffusion,chs,7.317,0.0528,100
+Beam-Search MDT,ami,0.709,0.0136,100
+Beam-Search MDT,ari,0.5739,0.0295,100
+Beam-Search MDT,chs,7.3701,0.0533,100
+Composite Diffusion Maps,ami,0.7032,0.0163,100
+Composite Diffusion Maps,ari,0.5587,0.0304,100
+Composite Diffusion Maps,chs,7.3555,0.0734,100
+Cross Diffusion Maps,ami,0.6888,0.0088,100
+Cross Diffusion Maps,ari,0.5448,0.0227,100
+Cross Diffusion Maps,chs,7.3063,0.0862,100
+Direct MDT,ami,0.6998,0.0226,100
+Direct MDT,ari,0.5633,0.0414,100
+Direct MDT,chs,7.3706,0.0583,100
+GCCA,ami,0.4574,0.0173,50
+GCCA,ari,0.0999,0.0108,50
+GCCA,chs,6.707,0.083,50
+Integrated Diffusion Maps,ami,0.7059,0.0192,100
+Integrated Diffusion Maps,ari,0.5711,0.0347,100
+Integrated Diffusion Maps,chs,7.3652,0.038,100
+MVSC,ami,0.2841,0.0138,50
+MVSC,ari,0.1471,0.0083,50
+MVSC,chs,4.9467,0.1624,50
+Multi-view Diffusion Maps,ami,0.703,0.023,100
+Multi-view Diffusion Maps,ari,0.572,0.0475,100
+Multi-view Diffusion Maps,chs,7.3397,0.0633,100
+Powered Alternating Diffusion,ami,0.702,0.0197,100
+Powered Alternating Diffusion,ari,0.5613,0.0365,100
+Powered Alternating Diffusion,chs,7.3653,0.0431,100
+Random Convex MDT,ami,0.7036,0.0211,100
+Random Convex MDT,ari,0.5738,0.0376,100
+Random Convex MDT,chs,7.37,0.0497,100
+Random MDT,ami,0.701,0.0221,100
+Random MDT,ari,0.5708,0.0414,100
+Random MDT,chs,7.3431,0.0735,100
+Single-view Diffusion Maps (view 1),ami,0.703,0.0221,100
+Single-view Diffusion Maps (view 1),ari,0.5703,0.0445,100
+Single-view Diffusion Maps (view 1),chs,7.3299,0.0708,100
+Single-view Diffusion Maps (view 2),ami,0.6922,0.0234,100
+Single-view Diffusion Maps (view 2),ari,0.5637,0.0468,100
+Single-view Diffusion Maps (view 2),chs,7.291,0.076,100
