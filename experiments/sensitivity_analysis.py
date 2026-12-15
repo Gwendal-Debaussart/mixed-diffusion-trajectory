@@ -77,7 +77,7 @@ def run_t_sensitivity(
                 continue
             repeats_needed = num_repeats - existing_repeats
             if method.get("stochastic", False):
-                repeats = Parallel(n_jobs=-1)(
+                repeats = Parallel(n_jobs=int(os.environ.get("INNER_N_JOBS", -1)))(
                     delayed(run_one_repeat)(
                         method=method_t,
                         dataset_name=dataset_name,
@@ -120,7 +120,7 @@ methods = (
         "name": "Random Convex MDT",
         "func": random_mdt_operator,
         "input_type": "preprocessed",
-        "decomp_method": "svd",
+        "decomp_method": "mdt_svd",
         "stochastic": True,
         "params": lambda dn: {"t": None, "convex": True},
     },
@@ -128,7 +128,7 @@ methods = (
         "name": "Random MDT",
         "func": random_mdt_operator,
         "input_type": "preprocessed",
-        "decomp_method": "svd",
+        "decomp_method": "mdt_svd",
         "stochastic": True,
         "params": lambda dn: {"t": None, "convex": False},
     },
@@ -152,8 +152,11 @@ datasets = [
     {"name": "mnist_lindenbaum", "noise_factor": 0.5},
     {"name": "mnist_kuchroo", "noise_factor": 0.5},
 ]
+if os.environ.get("SENS_DATASETS"):  # e.g. SENS_DATASETS=caltech101-7,isolet_lindenbaum
+    keep = os.environ["SENS_DATASETS"].split(",")
+    datasets = [d for d in datasets if d["name"] in keep]
 n_cores = multiprocessing.cpu_count()
-n_jobs = max(8, n_cores // 4)
+n_jobs = int(os.environ.get("OUTER_N_JOBS", max(8, n_cores // 4)))  # OUTER_N_JOBS / INNER_N_JOBS limit the load
 
 Parallel(n_jobs=n_jobs)(
     delayed(run_t_sensitivity)(dataset, methods, t_values=list(range(1, 26)) + list(range(30, 55, 5)), num_repeats=100)

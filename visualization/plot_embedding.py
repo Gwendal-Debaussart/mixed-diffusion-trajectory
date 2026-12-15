@@ -10,6 +10,7 @@ def plot_embedding(
     save_dir="figures/embeddings",
     show=True,
     square=False,
+    cmap=None,
 ):
     """
     Plots the 2D embedding with different styles based on the type.
@@ -27,6 +28,8 @@ def plot_embedding(
         Whether to display the plot. Defaults to True.
     square : bool, optional
         Whether to make the plot square. Defaults to False (original matplotlib aspect ratio).
+    cmap : matplotlib colormap, optional
+        Colormap of the "manifold" plots. Defaults to ``get_cmap("two_tone")``.
     """
     col_list = get_col_list()
     mark_list = get_marker_list()
@@ -45,7 +48,7 @@ def plot_embedding(
             plt.legend(loc="right", bbox_to_anchor=(1.25, 0.5))
     elif type == "manifold":
         plt.figure(figsize=(5, 5) if square else None)
-        plt.scatter(embedding[:, 0], embedding[:, 1], c=Y, cmap=get_cmap("two_tone"))
+        plt.scatter(embedding[:, 0], embedding[:, 1], c=Y, cmap=cmap if cmap is not None else get_cmap("two_tone"))
     else:
         raise ValueError("Type must be 'clustering' or 'manifold'.")
     if square:

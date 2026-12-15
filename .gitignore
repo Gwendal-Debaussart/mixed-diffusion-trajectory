@@ -6,3 +6,4 @@ _mixed_diffusion.ipynb
 *.pyc
 .venv/
 *.tex
+logs/

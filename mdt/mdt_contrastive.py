@@ -5,31 +5,38 @@ from mdt.mdt_utils import *
 
 def contrastive_mdt_loss(idx, W, view_weights=None) -> torch.Tensor:
     """
-    Compute the contrastive MDT loss — fully vectorized.
+    Contrastive MDT loss (Eq. 22 of the paper), fully vectorized.
+
+    The similarity between i and j is the transition probability W_ij of the MDT operator, so that the loss of
+    view v is the sum over the pairs (i, j), j != i a neighbor of i in view v, of -log(W_ij / sum_{k != i} W_ik).
+    The rows of W sum to one, so that its entries cannot be used as the logits of a softmax: exp(W_ij) lies in
+    [1, e], the softmax is then almost uniform over the N points, and the loss reduces to the (linear) mass kept
+    on the direct neighbors, which is optimal for a trajectory that uses a single view.
+
     Parameters:
     -----------
     idx : list of BoolTensors of shape (n_samples, n_samples)
-        Precomputed boolean masks for positive pairs per view.
+        Precomputed boolean masks for positive pairs per view (the diagonal is ignored).
     W : torch.Tensor
-        Weight matrix of shape (n_samples, n_samples).
+        Row-stochastic MDT operator of shape (n_samples, n_samples).
     view_weights : list of floats, optional
         Weights for each view. If None, equal weights are used.
     """
     eps = 1e-12
-    W = torch.nan_to_num(W, nan=0.0, posinf=20.0, neginf=-20.0).clamp(-20.0, 20.0)
-    exW = torch.exp(W)
-    M = exW * (1 - torch.eye(exW.shape[0], device=exW.device, dtype=exW.dtype))
-    D = M.sum(dim=1).clamp_min(eps)  # (n,)
-    log_probs = torch.log((exW / D.unsqueeze(1)).clamp_min(eps))  # (n, n)
+    n = W.shape[0]
+    W = torch.nan_to_num(W, nan=0.0, posinf=1.0, neginf=0.0).clamp_min(0.0)
+    off_diag = ~torch.eye(n, dtype=torch.bool, device=W.device)
+    D = (W * off_diag).sum(dim=1, keepdim=True).clamp_min(eps)  # sum_{k != i} W_ik
+    log_probs = torch.log(W.clamp_min(eps)) - torch.log(D)  # (n, n)
 
     if view_weights is None:
         view_weights = [1 / len(idx)] * len(idx)
 
     loss = 0.0
     for v, mask in enumerate(idx):
-        loss -= view_weights[v] * log_probs[mask].sum()
+        loss -= view_weights[v] * log_probs[mask & off_diag].sum()
 
-    return loss / W.shape[0]
+    return loss / n
 
 
 def mdt_operator_torch(trajectory, X):

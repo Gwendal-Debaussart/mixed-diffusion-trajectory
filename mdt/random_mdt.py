@@ -45,26 +45,37 @@ def random_mdt(X, t, convex= False, distribution="dirichlet"):
       raise ValueError(f"Unsupported distribution type: {distribution}")
 
 
-def random_mdt_operator(X, t, convex= False, distribution="dirichlet"):
+def random_mdt_operator(X, t, convex= False, distribution="dirichlet", lazy=True):
     """
     Generate the MDT operator corresponding to a random mixed-view diffusion trajectory (R-MDT).
 
     Parameters:
     ---------
     X : list of np.ndarray
-        List of transition matrices representing different views of the data.
+        List of transition matrices representing different views of the data (dense or scipy sparse).
     t : int
         Length of the trajectory.
     convex : bool, optional
         If True, generates a convex combination trajectory; otherwise, generates a one-hot trajectory. Default is False.
+    distribution : str, optional
+        Distribution of the weights, "dirichlet" or "pseudo-uniform". Default is "dirichlet".
+    lazy : bool, optional
+        If True (default), the (n, n) product of the t steps is never formed and an ``MDTProduct`` is
+        returned, which supports products with thin matrices (e.g. ``scipy.sparse.linalg.svds``,
+        ``utilities.evaluate.get_embedding``) at the cost of t sparse products. Use ``lazy=False`` for a
+        dense array, needed by methods that read the entries of W (e.g. GCCA or MVSC, which compute
+        distances or a full SVD between its rows). It is built with sparse products when the views are
+        sparse, so it is much cheaper than the t dense products of ``mdt_operator``. The views can be
+        converted once with ``mdt.mdt_utils.as_operand`` when many operators are drawn from the same views.
     Returns:
     -------
-    W : np.ndarray
+    W : MDTProduct, or np.ndarray if not ``lazy``
         MDT operator generated from the random trajectory.
     """
     trajectory = random_mdt(X, t, convex, distribution)
+    W = mdt_operator(trajectory, X, lazy=True)
 
-    return mdt_operator(trajectory, X)
+    return W if lazy else W.toarray()
 
 
 def circulant_mdt_trajectory(X, start=0, shuffle=False, random_state=None):

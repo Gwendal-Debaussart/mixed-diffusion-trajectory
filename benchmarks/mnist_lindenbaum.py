@@ -4,7 +4,7 @@ import sklearn.preprocessing as pre
 from sklearn.decomposition import PCA
 
 
-def mnist_lindenbaum(noise_factor=0.5, random_state=333):
+def mnist_lindenbaum(noise_factor=0.5, random_state=333, num_samples=6000):
     """
     Import the L-MVMnist(Lindenbaum et al., 2020)
 
@@ -14,6 +14,8 @@ def mnist_lindenbaum(noise_factor=0.5, random_state=333):
         Noise parameter (default: 0.5).
     random_state : int, optional
         Random seed (default: 333).
+    num_samples : int, optional
+        Number of MNIST images (the first ones), at most 70000 (default: 6000).
 
     Returns:
     --------
@@ -23,7 +25,7 @@ def mnist_lindenbaum(noise_factor=0.5, random_state=333):
         Array of shape (num_samples,) representing the digit labels.
     """
     np.random.seed(random_state)
-    num = 6000
+    num = num_samples
     ds = skds.fetch_openml("mnist_784")
     x_lat = ds.data[:num]
     x_lat = pre.MinMaxScaler().fit_transform(x_lat)

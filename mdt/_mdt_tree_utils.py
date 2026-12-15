@@ -17,7 +17,7 @@ class Node:
         """Compute the product of operators from root to this node."""
         if self.parent is None:
             return self.operator
-        return self.parent.path_operator @ self.operator
+        return np.asarray(self.parent.path_operator @ self.operator)
 
     def expand(self, operators):
         """Generate child nodes with given possible operator values."""
@@ -72,7 +72,8 @@ def make_score_fn(Xv, true_labels, metric, n_clusters, evaluate_operator):
             Xv,
             true_labels,
             metric,
-            n_clusters
+            n_clusters,
+            method="mdt_svd",
         )
     return score_fn
 

@@ -1,3 +1,5 @@
+import os
+INNER_N_JOBS = int(os.environ.get("INNER_N_JOBS", -1))  # parallel repeats within a dataset
 from .get_operator_from_method import get_operator_from_method
 from .method_to_embedding import method_to_embedding
 from utilities.evaluate import get_clustering, evaluate_labels
@@ -174,7 +176,7 @@ def run_benchmark_for_dataset(
             f"[{dataset_name}] (n.f = {noise_factor}) Running {method['name']} ({repeats_needed} missing repeats)"
         )
         if method.get("stochastic", False):
-            repeats = Parallel(n_jobs=-1)(
+            repeats = Parallel(n_jobs=INNER_N_JOBS)(
                 delayed(run_one_repeat)(
                     method=method,
                     dataset_name=dataset_name,
@@ -192,7 +194,7 @@ def run_benchmark_for_dataset(
             )
             embedding = method_to_embedding(operator, X_views, method, dim_embedd)
 
-            repeats = Parallel(n_jobs=-1)(
+            repeats = Parallel(n_jobs=INNER_N_JOBS)(
                 delayed(evaluate_labels)(
                     true_labels=Y,
                     X_views=X_preprocessed,

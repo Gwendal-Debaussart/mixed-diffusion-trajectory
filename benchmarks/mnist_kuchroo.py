@@ -3,7 +3,7 @@ import sklearn.datasets as skds
 import sklearn.preprocessing as pre
 from sklearn.decomposition import PCA
 
-def mnist_kuchroo(noise_factor=0.5, random_state=3333):
+def mnist_kuchroo(noise_factor=0.5, random_state=3333, num_samples=6000):
     """
     Import the MVMnist considered in Kuchroo et al. (2022).
 
@@ -13,6 +13,8 @@ def mnist_kuchroo(noise_factor=0.5, random_state=3333):
         Standard deviation of the Gaussian noise added to the second view. Default is 0.5
     random_state : int
         Random seed for reproducibility. Default is 3333.
+    num_samples : int
+        Number of MNIST images (the first ones), at most 70000. Default is 6000.
 
     Returns:
     --------
@@ -22,7 +24,7 @@ def mnist_kuchroo(noise_factor=0.5, random_state=3333):
         Array of shape (num_samples,) representing the digit labels.
     """
     np.random.seed(random_state)
-    num = 6000
+    num = num_samples
     ds = skds.fetch_openml("mnist_784")
     x_lat = ds.data[:num]
     x_lat = pre.MinMaxScaler().fit_transform(x_lat)

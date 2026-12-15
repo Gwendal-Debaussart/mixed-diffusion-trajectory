@@ -97,7 +97,7 @@ def method_list():
             "name": "Random Convex MDT",
             "func": random_mdt_operator,
             "input_type": "preprocessed",
-            "decomp_method": "svd",
+            "decomp_method": "mdt_svd",
             "stochastic": True,
             "params": lambda dn: {
                 "t": get_diffusion_time(dn),
@@ -109,7 +109,7 @@ def method_list():
             "name": "Random MDT",
             "func": random_mdt_operator,
             "input_type": "preprocessed",
-            "decomp_method": "svd",
+            "decomp_method": "mdt_svd",
             "stochastic": True,
             "params": lambda dn: {
                 "t": get_diffusion_time(dn),
@@ -121,7 +121,7 @@ def method_list():
             "name": "Random MDT (Dirichlet)",
             "func": random_mdt_operator,
             "input_type": "preprocessed",
-            "decomp_method": "svd",
+            "decomp_method": "mdt_svd",
             "stochastic": True,
             "params": lambda dn: {
                 "t": get_diffusion_time(dn),
@@ -133,7 +133,7 @@ def method_list():
             "name": "Direct MDT",
             "func": mdt_direct,
             "input_type": "preprocessed",
-            "decomp_method": "svd",
+            "decomp_method": "mdt_svd",
             "params": lambda dn: {
                 "t": get_diffusion_time(dn),
                 "k": get_num_clusters(dn),
@@ -154,7 +154,7 @@ def method_list():
             "name": "Beam-Search MDT",
             "func": mdt_beam,
             "input_type": "preprocessed",
-            "decomp_method": "svd",
+            "decomp_method": "mdt_svd",
             "params": lambda dn: {
                 "n_cluster": get_num_clusters(dn),
                 "max_depth": 2*get_diffusion_time(dn),

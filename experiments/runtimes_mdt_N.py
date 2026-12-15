@@ -8,6 +8,11 @@ of data points increases:
 - Embedding step (SVD/eigendecomposition)
 - Clustering step (K-means)
 
+The MDT operator is the lazy ``mdt.MDTProduct`` (the product of the steps is never formed, so the
+operator computation only builds the steps and the products are done by the embedding step). The
+dense operator is also timed for reference (steps ``operator_computation_dense`` and
+``embedding_computation_dense``), and is not part of the pipeline total.
+
 Uses random Gaussian data for testing.
 """
 
@@ -134,7 +139,7 @@ def time_trajectory_generation(X_kernels, n_timepoints=5):
     return elapsed, trajectory
 
 
-def time_operator_computation(trajectory, X_kernels):
+def time_operator_computation(trajectory, X_kernels, lazy=True):
     """
     Measure time to compute the MDT operator.
 
@@ -144,19 +149,21 @@ def time_operator_computation(trajectory, X_kernels):
         Weight trajectory of shape (n_timepoints, n_views)
     X_kernels : list of np.ndarray
         Kernel matrices
+    lazy : bool
+        If True, the operator is the factored ``MDTProduct`` and the product of the steps is not formed.
 
     Returns:
     --------
     tuple : (time_in_seconds, operator)
     """
     start = time.time()
-    operator = mdt_operator(trajectory, X_kernels)
+    operator = mdt_operator(trajectory, X_kernels, lazy=lazy)
     elapsed = time.time() - start
 
     return elapsed, operator
 
 
-def time_embedding_computation(operator, n_components=10, method="svd"):
+def time_embedding_computation(operator, n_components=10, method="mdt_svd"):
     """
     Measure time to compute embedding from operator.
 
@@ -283,6 +290,8 @@ def benchmark_mdt_pipeline(n_samples_list, n_views=2, n_features=10, n_clusters=
             "embedding_computation": [],
             "clustering": [],
             "total_pipeline": [],
+            "operator_computation_dense": [],
+            "embedding_computation_dense": [],
         }
 
         for repeat in range(n_repeats):
@@ -312,6 +321,13 @@ def benchmark_mdt_pipeline(n_samples_list, n_views=2, n_features=10, n_clusters=
 
             t_clust, labels = time_clustering(embedding, n_clusters=n_clusters)
             step_times["clustering"].append(t_clust)
+
+            # Reference, not part of the total: dense operator of the same trajectory
+            t_op_dense, operator_dense = time_operator_computation(trajectory, X_kernels, lazy=False)
+            step_times["operator_computation_dense"].append(t_op_dense)
+            t_emb_dense, _ = time_embedding_computation(operator_dense, n_components=n_clusters)
+            step_times["embedding_computation_dense"].append(t_emb_dense)
+            del operator_dense
 
             # Total time
             t_total = t_kernel + t_entropy + t_traj + t_op + t_emb + t_clust

@@ -14,12 +14,13 @@ def bayes_param_to_trajectory(params, X):
     p_values = params.reshape(-1, len(X))
     return softmax(p_values, axis=1)
 
-def mdt_operator_from_params(params, X):
+def mdt_operator_from_params(params, X, lazy=True):
     """
-    Create an MDT operator from Bayesian optimization parameters.
+    Create an MDT operator from Bayesian optimization parameters. The operator is kept in factored form
+    (``MDTProduct``) by default, which is all the embedding of Definition 4 needs.
     """
     trajectory = bayes_param_to_trajectory(params, X)
-    return mdt_operator(trajectory, X)
+    return mdt_operator(trajectory, X, lazy=lazy)
 
 def mdt_direct(X, t, k, dim_embedding= None, metric = "chs", true_labels = None):
     """
@@ -55,7 +56,7 @@ def mdt_direct(X, t, k, dim_embedding= None, metric = "chs", true_labels = None)
         true_labels=true_labels,
         metric=metric,
         n_clusters=k,
-        method="svd",
+        method="mdt_svd",
         n_components=dim_embedding,
     )
     a, _ = opt.maximize(f_)

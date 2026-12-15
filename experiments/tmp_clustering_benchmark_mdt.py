@@ -105,6 +105,7 @@ def build_shared_trajectories(X_preprocessed, diffusion_time, n_trajectories):
             diffusion_time,
             convex=True,
             distribution="dirichlet",
+            lazy=False,
         )
         for _ in range(n_trajectories)
     ]

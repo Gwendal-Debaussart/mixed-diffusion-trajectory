@@ -102,7 +102,7 @@ def main():
                 # use default SVD embedding with n_components = num_clusters
                 from utilities.evaluate import get_embedding
 
-                emb = get_embedding(W, n_components=num_clusters, method="svd")
+                emb = get_embedding(W, n_components=num_clusters, method="mdt_svd")
             except Exception:
                 # fallback: use operator directly (some methods expect embeddings)
                 emb = W

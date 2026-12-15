@@ -3,6 +3,7 @@ from sklearn.neighbors import NearestNeighbors
 from scipy.spatial.distance import pdist, squareform
 import os
 import scipy.io
+import scipy.sparse as sp
 
 
 def get_kernel_matrix(
@@ -60,6 +61,41 @@ def get_kernel_matrix(
         row_sums[row_sums == 0] = 1
         k_nn = k_nn / row_sums
     return k_nn.toarray()
+
+
+def get_sparse_kernel_matrix(
+    x: np.array,
+    n_neighbor: int = None,
+    bandwidth: float = None,
+    metric: str = "euclidean",
+    normalize: bool = True,
+):
+    """
+    Same kernel as ``get_kernel_matrix``, returned as a scipy CSR matrix and computed without forming
+    the (N, N) matrix of pairwise distances, so that it applies to datasets with tens of thousands of
+    points. The k nearest neighbors (the point itself included) are searched with scikit-learn.
+
+    The result coincides with ``get_kernel_matrix`` (up to ties between equidistant neighbors and
+    duplicated points, for which the bandwidth is the smallest non-zero neighbor distance).
+
+    Parameters are those of ``get_kernel_matrix``.
+    """
+    n = len(x)
+    if n_neighbor is None:
+        n_neighbor = int(np.floor(np.log(n)))
+    nbrs = NearestNeighbors(n_neighbors=n_neighbor, metric=metric).fit(x)
+    k_nn = nbrs.kneighbors_graph(x, mode="distance").tocsr()
+    if bandwidth is None:
+        # k_nn stores n_neighbor sorted distances per row, the first one being the point itself.
+        d = k_nn.data.reshape(n, n_neighbor)[:, 1:]
+        bandwidth = np.max(np.where(d > 1e-10, d, np.inf).min(axis=1))
+    k_nn.data = np.exp(-(k_nn.data**2) / bandwidth)
+    k_nn = ((k_nn + k_nn.T) / 2).tocsr()
+    if normalize:
+        row_sums = np.asarray(k_nn.sum(axis=1)).ravel()
+        row_sums[row_sums == 0] = 1
+        k_nn = (sp.diags(1.0 / row_sums) @ k_nn).tocsr()
+    return k_nn
 
 
 def load_mat_file(name: str):
